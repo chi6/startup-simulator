@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>创业人生模拟器 · 第一人称闯关</title>
+    <meta
+      name="description"
+      content="第一人称创业人生模拟器：在24个月内通过五大关卡，体验真实创业决策压力。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="hero-eyebrow">H5 互动剧情 · 经营模拟</p>
+        <h1>创业人生模拟器</h1>
+        <p class="hero-subtitle">
+          我从零开始做公司。每个月，我都要在现金流、团队、人性与增长之间做选择。
+        </p>
+      </header>
+
+      <section id="setupPanel" class="panel setup-panel">
+        <h2>开局设定</h2>
+        <label class="field">
+          <span>创始人称呼（第一人称）</span>
+          <input id="founderInput" type="text" maxlength="16" placeholder="例如：林泽" />
+        </label>
+
+        <label class="field">
+          <span>创业赛道</span>
+          <select id="industrySelect">
+            <option value="saas">B2B SaaS（销售周期长，单客价值高）</option>
+            <option value="consumer">消费品牌 DTC（增长快，复购和口碑关键）</option>
+            <option value="hardtech">硬科技 / AI 硬件（研发重，资金压力大）</option>
+          </select>
+        </label>
+
+        <button id="startBtn" class="btn btn-primary">开始我的创业人生</button>
+      </section>
+
+      <section id="gamePanel" class="panel game-panel hidden">
+        <div class="status-grid">
+          <article class="stat-card">
+            <p class="stat-label">月份 / 关卡</p>
+            <p id="monthStage" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">现金余额</p>
+            <p id="cashValue" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">月经常性收入 (MRR)</p>
+            <p id="mrrValue" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">月净现金流</p>
+            <p id="cashflowValue" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">用户规模</p>
+            <p id="usersValue" class="stat-value">-</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-label">现金跑道</p>
+            <p id="runwayValue" class="stat-value">-</p>
+          </article>
+        </div>
+
+        <article class="panel stage-panel">
+          <h3 id="stageName">关卡信息</h3>
+          <p id="stageObjective" class="stage-objective">-</p>
+          <p id="stageDeadline" class="stage-deadline">-</p>
+        </article>
+
+        <article class="panel bars-panel">
+          <h3>公司状态</h3>
+          <div id="barsContainer" class="bars-container"></div>
+        </article>
+
+        <article class="panel story-panel">
+          <h3 id="storyTitle">创业独白</h3>
+          <p id="storyContent" class="story-content">-</p>
+        </article>
+
+        <article class="panel event-panel">
+          <h3 id="eventTitle">本月事件</h3>
+          <p id="eventContent" class="event-content">-</p>
+          <div id="optionsContainer" class="options-container"></div>
+        </article>
+
+        <article class="panel log-panel">
+          <h3>创业日志（第一人称）</h3>
+          <ul id="logList" class="log-list"></ul>
+        </article>
+      </section>
+    </main>
+
+    <div id="resultModal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-content">
+        <h2 id="resultTitle">结局</h2>
+        <p id="resultSummary"></p>
+        <p id="resultStats"></p>
+        <button id="restartBtn" class="btn btn-primary">再来一局</button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
