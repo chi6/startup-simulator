@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>创业人生</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#0a0a0f;--card:#14141f;--card2:#1a1a2e;--accent:#6c5ce7;--accent2:#a29bfe;
+  --gold:#ffd32a;--red:#ff6b6b;--green:#51cf66;--blue:#339af0;--text:#e8e8f0;
+  --dim:#8888aa;--border:#2a2a3e;--shadow:0 8px 32px rgba(0,0,0,.4);
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+#app{height:100%;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative}
+
+/* ===== 启动页 ===== */
+#splash{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#0a0a1a 0%,#1a1035 50%,#0d1b2a 100%);text-align:center;padding:2rem}
+#splash .logo{font-size:3.2rem;font-weight:900;background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:.5rem;letter-spacing:.1em}
+#splash .sub{color:var(--dim);font-size:.95rem;margin-bottom:3rem;line-height:1.8}
+#splash .sub span{color:var(--accent2)}
+.btn-start{
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;
+  padding:1rem 3.5rem;border-radius:50px;font-size:1.15rem;font-weight:700;
+  cursor:pointer;letter-spacing:.15em;box-shadow:0 4px 25px rgba(108,92,231,.5);
+  transition:all .3s;position:relative;overflow:hidden
+}
+.btn-start:active{transform:scale(.96)}
+.btn-start::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(transparent,rgba(255,255,255,.1),transparent);transform:rotate(45deg);animation:shimmer 3s infinite}
+@keyframes shimmer{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+#splash .ver{position:absolute;bottom:1.5rem;color:var(--dim);font-size:.75rem;opacity:.5}
+
+/* ===== 顶部状态栏 ===== */
+#topbar{
+  background:var(--card);border-bottom:1px solid var(--border);
+  padding:.75rem 1rem .6rem;flex-shrink:0;z-index:10
+}
+#topbar .row1{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem}
+#topbar .phase{font-size:.8rem;color:var(--accent2);font-weight:600;letter-spacing:.05em}
+#topbar .age{font-size:.8rem;color:var(--dim)}
+#topbar .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:.35rem}
+.stat{text-align:center}
+.stat .label{font-size:.6rem;color:var(--dim);margin-bottom:2px;white-space:nowrap}
+.stat .bar-wrap{height:4px;background:#222;border-radius:2px;overflow:hidden}
+.stat .bar{height:100%;border-radius:2px;transition:width .6s ease}
+.stat .val{font-size:.65rem;margin-top:1px;font-weight:600}
+.bar-money{background:linear-gradient(90deg,var(--gold),#ffaa00)}
+.bar-health{background:linear-gradient(90deg,var(--green),#2ecc71)}
+.bar-network{background:linear-gradient(90deg,var(--blue),#74b9ff)}
+.bar-skill{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.bar-reputation{background:linear-gradient(90deg,#fd79a8,#e84393)}
+.val-money{color:var(--gold)}.val-health{color:var(--green)}.val-network{color:var(--blue)}
+.val-skill{color:var(--accent2)}.val-reputation{color:#fd79a8}
+
+/* ===== 主内容区 ===== */
+#main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0}
+#main::-webkit-scrollbar{display:none}
+
+/* ===== 叙事区 ===== */
+#narrative{padding:1.2rem 1.2rem .8rem;min-height:40%}
+.narr-time{font-size:.7rem;color:var(--dim);margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem}
+.narr-time::before{content:'';display:inline-block;width:6px;height:6px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.narr-text{font-size:1rem;line-height:1.85;color:var(--text);letter-spacing:.02em}
+.narr-text .highlight{color:var(--gold);font-weight:600}
+.narr-text .person{color:var(--accent2);font-weight:600}
+.narr-text .danger{color:var(--red);font-weight:600}
+.narr-text .success{color:var(--green);font-weight:600}
+
+/* 打字效果 */
+.typing-cursor::after{content:'▌';color:var(--accent);animation:blink .8s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ===== 状态变化提示 ===== */
+#stat-change{
+  padding:0 1.2rem;display:flex;flex-wrap:wrap;gap:.4rem;min-height:0;
+  transition:all .3s
+}
+.change-tag{
+  font-size:.72rem;padding:.2rem .55rem;border-radius:12px;font-weight:600;
+  animation:fadeUp .4s ease-out
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.change-pos{background:rgba(81,207,102,.15);color:var(--green)}
+.change-neg{background:rgba(255,107,107,.15);color:var(--red)}
+
+/* ===== 选项区 ===== */
+#choices{padding:.8rem 1rem 1.5rem;display:flex;flex-direction:column;gap:.6rem}
+.choice-btn{
+  background:var(--card2);border:1px solid var(--border);border-radius:14px;
+  padding:.95rem 1.1rem;text-align:left;color:var(--text);cursor:pointer;
+  transition:all .25s;position:relative;overflow:hidden;
+  display:flex;align-items:flex-start;gap:.7rem;
+  animation:slideUp .4s ease-out backwards
+}
+.choice-btn:nth-child(1){animation-delay:.1s}
+.choice-btn:nth-child(2){animation-delay:.2s}
+.choice-btn:nth-child(3){animation-delay:.3s}
+.choice-btn:nth-child(4){animation-delay:.4s}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.choice-btn:active{transform:scale(.98);border-color:var(--accent)}
+.choice-btn:hover{border-color:var(--accent);background:#1e1e35}
+.choice-icon{font-size:1.4rem;flex-shrink:0;margin-top:.05rem}
+.choice-content{flex:1}
+.choice-title{font-size:.95rem;font-weight:600;margin-bottom:.25rem}
+.choice-desc{font-size:.78rem;color:var(--dim);line-height:1.5}
+.choice-risk{
+  position:absolute;top:.55rem;right:.7rem;font-size:.6rem;
+  padding:.12rem .45rem;border-radius:8px;font-weight:600
+}
+.risk-low{background:rgba(81,207,102,.15);color:var(--green)}
+.risk-mid{background:rgba(255,211,42,.15);color:var(--gold)}
+.risk-high{background:rgba(255,107,107,.15);color:var(--red)}
+
+/* ===== 事件弹窗 ===== */
+#event-modal{
+  position:absolute;inset:0;z-index:50;display:none;
+  align-items:center;justify-content:center;padding:1.5rem;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(8px)
+}
+#event-modal.show{display:flex}
+.event-card{
+  background:var(--card2);border:1px solid var(--border);border-radius:20px;
+  padding:1.8rem 1.5rem;width:100%;max-width:380px;text-align:center;
+  box-shadow:var(--shadow);animation:popIn .3s ease-out
+}
+@keyframes popIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+.event-icon{font-size:2.8rem;margin-bottom:.8rem}
+.event-title{font-size:1.15rem;font-weight:700;margin-bottom:.6rem}
+.event-desc{font-size:.9rem;color:var(--dim);line-height:1.7;margin-bottom:1.2rem}
+.event-effects{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin-bottom:1.2rem}
+.event-ok{
+  background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;border:none;
+  padding:.7rem 2.5rem;border-radius:30px;font-size:.95rem;font-weight:600;cursor:pointer
+}
+.event-ok:active{transform:scale(.96)}
+
+/* ===== 结局画面 ===== */
+#ending{
+  position:absolute;inset:0;z-index:80;display:none;flex-direction:column;
+  align-items:center;justify-content:center;padding:2rem;text-align:center;
+  background:linear-gradient(135deg,#0a0a1a,#1a1035)
+}
+#ending.show{display:flex}
+.end-icon{font-size:4rem;margin-bottom:1rem}
+.end-title{font-size:1.8rem;font-weight:900;margin-bottom:.5rem;background:linear-gradient(135deg,var(--accent2),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.end-subtitle{color:var(--dim);font-size:.9rem;margin-bottom:1.5rem}
+.end-story{font-size:.92rem;line-height:1.8;color:var(--text);margin-bottom:1.5rem;max-width:340px}
+.end-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:2rem;width:100%;max-width:320px}
+.end-stat{text-align:center}
+.end-stat .num{font-size:1.5rem;font-weight:800;color:var(--accent2)}
+.end-stat .lbl{font-size:.7rem;color:var(--dim);margin-top:.1rem}
+.btn-restart{
+  background:transparent;border:2px solid var(--accent);color:var(--accent2);
+  padding:.8rem 2.5rem;border-radius:30px;font-size:1rem;font-weight:600;
+  cursor:pointer;transition:all .3s
+}
+.btn-restart:active{background:var(--accent);color:#fff}
+
+/* ===== 动画 ===== */
+.fade-in{animation:fadeIn .5s ease-out}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.hidden{display:none!important}
+
+/* ===== 日志面板 ===== */
+#log-toggle{
+  position:absolute;top:.75rem;right:1rem;z-index:15;background:var(--card2);
+  border:1px solid var(--border);color:var(--dim);font-size:.7rem;
+  padding:.3rem .6rem;border-radius:8px;cursor:pointer
+}
+#log-panel{
+  position:absolute;inset:0;z-index:40;background:rgba(10,10,15,.95);
+  backdrop-filter:blur(10px);display:none;flex-direction:column;padding:1rem
+}
+#log-panel.show{display:flex}
+#log-panel .log-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+#log-panel .log-title{font-size:1.1rem;font-weight:700}
+#log-panel .log-close{background:none;border:none;color:var(--dim);font-size:1.3rem;cursor:pointer}
+#log-list{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.log-item{padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.82rem;line-height:1.5}
+.log-item .log-turn{color:var(--accent2);font-weight:600;font-size:.7rem}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- 启动页 -->
+  <div id="splash">
+    <div class="logo">创业人生</div>
+    <div class="sub">
+      从<span>一无所有</span>到<span>商业帝国</span><br>
+      每一个决定，都将改变你的命运<br>
+      <span>——你，准备好了吗？</span>
+    </div>
+    <button class="btn-start" onclick="Game.start()">开始我的创业之路</button>
+    <div class="ver">v1.0 · 创业人生模拟器</div>
+  </div>
+
+  <!-- 顶部状态栏 -->
+  <div id="topbar" class="hidden">
+    <div class="row1">
+      <div class="phase" id="phase-label">第一章</div>
+      <div class="age" id="age-label">25岁 · 第1个月</div>
+    </div>
+    <div class="stats">
+      <div class="stat">
+        <div class="label">💰 资金</div>
+        <div class="bar-wrap"><div class="bar bar-money" id="bar-money" style="width:30%"></div></div>
+        <div class="val val-money" id="val-money">3万</div>
+      </div>
+      <div class="stat">
+        <div class="label">❤️ 健康</div>
+        <div class="bar-wrap"><div class="bar bar-health" id="bar-health" style="width:80%"></div></div>
+        <div class="val val-health" id="val-health">80</div>
+      </div>
+      <div class="stat">
+        <div class="label">🤝 人脉</div>
+        <div class="bar-wrap"><div class="bar bar-network" id="bar-network" style="width:20%"></div></div>
+        <div class="val val-network" id="val-network">20</div>
+      </div>
+      <div class="stat">
+        <div class="label">🧠 能力</div>
+        <div class="bar-wrap"><div class="bar bar-skill" id="bar-skill" style="width:30%"></div></div>
+        <div class="val val-skill" id="val-skill">30</div>
+      </div>
+      <div class="stat">
+        <div class="label">⭐ 声望</div>
+        <div class="bar-wrap"><div class="bar bar-reputation" id="bar-reputation" style="width:5%"></div></div>
+        <div class="val val-reputation" id="val-reputation">5</div>
+      </div>
+    </div>
+  </div>
+
+  <button id="log-toggle" class="hidden" onclick="Game.toggleLog()">📋 回顾</button>
+
+  <!-- 主内容 -->
+  <div id="main" class="hidden">
+    <div id="narrative"></div>
+    <div id="stat-change"></div>
+    <div id="choices"></div>
+  </div>
+
+  <!-- 事件弹窗 -->
+  <div id="event-modal">
+    <div class="event-card">
+      <div class="event-icon" id="evt-icon">🔥</div>
+      <div class="event-title" id="evt-title">突发事件</div>
+      <div class="event-desc" id="evt-desc">描述</div>
+      <div class="event-effects" id="evt-effects"></div>
+      <button class="event-ok" onclick="Game.closeEvent()">我知道了</button>
+    </div>
+  </div>
+
+  <!-- 结局 -->
+  <div id="ending">
+    <div class="end-icon" id="end-icon">🏆</div>
+    <div class="end-title" id="end-title">商业传奇</div>
+    <div class="end-subtitle" id="end-subtitle">你的创业之路画上了句号</div>
+    <div class="end-story" id="end-story"></div>
+    <div class="end-stats" id="end-stats"></div>
+    <button class="btn-restart" onclick="location.reload()">再来一次</button>
+  </div>
+
+  <!-- 日志面板 -->
+  <div id="log-panel">
+    <div class="log-header">
+      <div class="log-title">📋 人生回顾</div>
+      <button class="log-close" onclick="Game.toggleLog()">✕</button>
+    </div>
+    <div id="log-list"></div>
+  </div>
+</div>
+
+<script>
+const Game = {
+  state: null,
+  logs: [],
+  eventQueue: [],
+  isTyping: false,
+  pendingCallback: null,
+
+  start() {
+    this.state = {
+      money: 3, health: 80, network: 20, skill: 30, reputation: 5,
+      age: 25, month: 1, turn: 0, chapter: 0,
+      cofounders: 0, employees: 0, product: null, company: null,
+      funding: 0, fundingRound: '', debt: 0,
+      hasPartner: false, partnerTrust: 0,
+      marketTrend: 'normal', burnRate: 0,
+      flags: {}
+    };
+    this.logs = [];
+    this.eventQueue = [];
+    document.getElementById('splash').classList.add('hidden');
+    document.getElementById('topbar').classList.remove('hidden');
+    document.getElementById('main').classList.remove('hidden');
+    document.getElementById('log-toggle').classList.remove('hidden');
+    this.updateUI();
+    this.playScene('intro');
+  },
+
+  updateUI() {
+    const s = this.state;
+    const moneyDisplay = s.money >= 10000 ? (s.money/10000).toFixed(1)+'亿' : s.money >= 100 ? (s.money/100).toFixed(0)+'百万' : s.money.toFixed(0)+'万';
+    document.getElementById('val-money').textContent = moneyDisplay;
+    document.getElementById('val-health').textContent = s.health;
+    document.getElementById('val-network').textContent = s.network;
+    document.getElementById('val-skill').textContent = s.skill;
+    document.getElementById('val-reputation').textContent = s.reputation;
+
+    const moneyPct = Math.min(100, Math.max(0, (Math.log10(Math.max(1,s.money))/5)*100));
+    document.getElementById('bar-money').style.width = moneyPct+'%';
+    document.getElementById('bar-health').style.width = Math.min(100,Math.max(0,s.health))+'%';
+    document.getElementById('bar-network').style.width = Math.min(100,Math.max(0,s.network))+'%';
+    document.getElementById('bar-skill').style.width = Math.min(100,Math.max(0,s.skill))+'%';
+    document.getElementById('bar-reputation').style.width = Math.min(100,Math.max(0,s.reputation))+'%';
+
+    const phases = ['序章·抉择','第一章·起步','第二章·生存','第三章·增长','第四章·扩张','第五章·巅峰','终章'];
+    document.getElementById('phase-label').textContent = phases[Math.min(s.chapter, phases.length-1)];
+    document.getElementById('age-label').textContent = s.age+'岁 · 第'+s.month+'个月';
+  },
+
+  showStatChanges(changes) {
+    const el = document.getElementById('stat-change');
+    el.innerHTML = '';
+    const names = {money:'资金',health:'健康',network:'人脉',skill:'能力',reputation:'声望'};
+    for (const [k,v] of Object.entries(changes)) {
+      if (v === 0) continue;
+      const tag = document.createElement('span');
+      const sign = v > 0 ? '+' : '';
+      let display = v;
+      if (k === 'money') display = sign + v + '万';
+      else display = sign + v;
+      tag.className = 'change-tag ' + (v > 0 ? 'change-pos' : 'change-neg');
+      tag.textContent = names[k] + ' ' + display;
+      el.appendChild(tag);
+    }
+  },
+
+  applyEffects(effects) {
+    const changes = {};
+    for (const [k,v] of Object.entries(effects)) {
+      if (['money','health','network','skill','reputation'].includes(k)) {
+        const old = this.state[k];
+        this.state[k] = Math.round((this.state[k] + v) * 100) / 100;
+        if (k !== 'money') {
+          this.state[k] = Math.max(0, Math.min(100, this.state[k]));
+        }
+        changes[k] = v;
+      } else {
+        this.state[k] = v;
+      }
+    }
+    this.updateUI();
+    this.showStatChanges(changes);
+  },
+
+  advanceTime(months) {
+    this.state.month += months;
+    while (this.state.month > 12) {
+      this.state.month -= 12;
+      this.state.age++;
+    }
+    this.state.turn++;
+    if (this.state.burnRate > 0) {
+      this.state.money -= this.state.burnRate * months;
+    }
+    this.updateUI();
+  },
+
+  typeText(el, html, callback) {
+    this.isTyping = true;
+    el.innerHTML = '';
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    const fullText = temp.innerHTML;
+    let i = 0;
+    let inTag = false;
+    const speed = 18;
+    const type = () => {
+      if (i < fullText.length) {
+        if (fullText[i] === '<') inTag = true;
+        if (inTag) {
+          let tagEnd = fullText.indexOf('>', i);
+          el.innerHTML = fullText.substring(0, tagEnd + 1);
+          i = tagEnd + 1;
+          if (fullText[i-1] === '>') inTag = false;
+          type();
+          return;
+        }
+        el.innerHTML = fullText.substring(0, i + 1) + '<span class="typing-cursor"></span>';
+        i++;
+        setTimeout(type, speed);
+      } else {
+        el.innerHTML = fullText;
+        this.isTyping = false;
+        if (callback) callback();
+      }
+    };
+    el.addEventListener('click', () => {
+      if (this.isTyping) {
+        this.isTyping = false;
+        el.innerHTML = fullText;
+        if (callback) { const cb = callback; callback = null; cb(); }
+      }
+    }, { once: false });
+    type();
+  },
+
+  showNarrative(timeLabel, text, callback) {
+    const narr = document.getElementById('narrative');
+    narr.innerHTML = `<div class="narr-time">${timeLabel}</div><div class="narr-text"></div>`;
+    const textEl = narr.querySelector('.narr-text');
+    document.getElementById('choices').innerHTML = '';
+    document.getElementById('stat-change').innerHTML = '';
+    this.typeText(textEl, text, callback);
+    document.getElementById('main').scrollTop = 0;
+  },
+
+  showChoices(choices) {
+    const el = document.getElementById('choices');
+    el.innerHTML = '';
+    choices.forEach((c, i) => {
+      const riskClass = c.risk === '低' ? 'risk-low' : c.risk === '高' ? 'risk-high' : 'risk-mid';
+      const btn = document.createElement('button');
+      btn.className = 'choice-btn';
+      btn.innerHTML = `
+        <div class="choice-icon">${c.icon || '🔹'}</div>
+        <div class="choice-content">
+          <div class="choice-title">${c.title}</div>
+          <div class="choice-desc">${c.desc}</div>
+        </div>
+        ${c.risk ? '<div class="choice-risk '+riskClass+'">'+c.risk+'风险</div>' : ''}
+      `;
+      btn.onclick = () => {
+        if (this.isTyping) return;
+        this.logAction(c.title);
+        c.action();
+      };
+      el.appendChild(btn);
+    });
+  },
+
+  showEvent(icon, title, desc, effects, callback) {
+    document.getElementById('evt-icon').textContent = icon;
+    document.getElementById('evt-title').textContent = title;
+    document.getElementById('evt-desc').textContent = desc;
+    const efEl = document.getElementById('evt-effects');
+    efEl.innerHTML = '';
+    if (effects) {
+      const names = {money:'资金',health:'健康',network:'人脉',skill:'能力',reputation:'声望'};
+      for (const [k,v] of Object.entries(effects)) {
+        if (!names[k]) continue;
+        const tag = document.createElement('span');
+        const sign = v > 0 ? '+' : '';
+        tag.className = 'change-tag ' + (v > 0 ? 'change-pos' : 'change-neg');
+        tag.textContent = names[k] + ' ' + sign + v + (k === 'money' ? '万' : '');
+        efEl.appendChild(tag);
+      }
+      this.applyEffects(effects);
+    }
+    this.pendingCallback = callback;
+    document.getElementById('event-modal').classList.add('show');
+  },
+
+  closeEvent() {
+    document.getElementById('event-modal').classList.remove('show');
+    if (this.pendingCallback) {
+      const cb = this.pendingCallback;
+      this.pendingCallback = null;
+      cb();
+    }
+  },
+
+  showEnding(icon, title, subtitle, story) {
+    const s = this.state;
+    document.getElementById('end-icon').textContent = icon;
+    document.getElementById('end-title').textContent = title;
+    document.getElementById('end-subtitle').textContent = subtitle;
+    document.getElementById('end-story').textContent = story;
+    const statsEl = document.getElementById('end-stats');
+    const moneyDisp = s.money >= 10000 ? (s.money/10000).toFixed(1)+'亿' : s.money >= 100 ? Math.round(s.money/100)+'百万' : Math.round(s.money)+'万';
+    statsEl.innerHTML = `
+      <div class="end-stat"><div class="num">${s.age}</div><div class="lbl">最终年龄</div></div>
+      <div class="end-stat"><div class="num">${moneyDisp}</div><div class="lbl">最终资产</div></div>
+      <div class="end-stat"><div class="num">${s.reputation}</div><div class="lbl">社会声望</div></div>
+      <div class="end-stat"><div class="num">${s.turn}</div><div class="lbl">关键决策</div></div>
+      <div class="end-stat"><div class="num">${s.employees}</div><div class="lbl">团队规模</div></div>
+      <div class="end-stat"><div class="num">${s.health}</div><div class="lbl">健康指数</div></div>
+    `;
+    document.getElementById('ending').classList.add('show');
+  },
+
+  logAction(text) {
+    this.logs.push({ turn: this.state.turn, age: this.state.age, month: this.state.month, text });
+  },
+
+  toggleLog() {
+    const panel = document.getElementById('log-panel');
+    panel.classList.toggle('show');
+    if (panel.classList.contains('show')) {
+      const list = document.getElementById('log-list');
+      list.innerHTML = this.logs.map(l =>
+        `<div class="log-item"><span class="log-turn">${l.age}岁·${l.month}月</span> ${l.text}</div>`
+      ).reverse().join('');
+    }
+  },
+
+  rand(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; },
+  chance(pct) { return Math.random() * 100 < pct; },
+
+  maybeRandomEvent(callback) {
+    if (!this.chance(35)) { callback(); return; }
+    const s = this.state;
+    const events = [
+      { cond: true, icon: '📱', title: '行业热点', desc: '一个新的技术趋势正在兴起，社交媒体上讨论火热。你之前关注的方向突然变成了风口。', effects: { reputation: 3, skill: 2 } },
+      { cond: s.money > 5, icon: '🏥', title: '身体亮红灯', desc: '连续加班两个月，你在办公室突然头晕目眩。医生警告你：再这样下去，身体会出大问题。', effects: { health: -15, money: -2 } },
+      { cond: s.network > 30, icon: '🍻', title: '饭局上的贵人', desc: '朋友的朋友介绍你认识了一位行业大佬。简短的交谈后，他对你的项目表示了兴趣。', effects: { network: 8, reputation: 5 } },
+      { cond: s.employees > 3, icon: '💔', title: '核心员工离职', desc: '你最信任的技术骨干突然提出离职，带走了两个人。他说受到了大厂三倍薪资的邀请。', effects: { skill: -8, reputation: -3 } },
+      { cond: s.money > 20, icon: '📉', title: '市场寒冬', desc: '资本市场突然降温，多家创业公司裁员或倒闭。投资人变得异常谨慎。', effects: { money: -5, reputation: -2 } },
+      { cond: s.reputation > 20, icon: '📰', title: '媒体报道', desc: '一家知名科技媒体主动联系你做专访。文章发布后，你的公司曝光度大增。', effects: { reputation: 10, network: 5 } },
+      { cond: s.skill > 40, icon: '💡', title: '灵感乍现', desc: '凌晨三点，你从梦中惊醒——一个绝妙的产品方案在脑海中成型。你立刻爬起来画原型。', effects: { skill: 5, health: -3 } },
+      { cond: true, icon: '🔧', title: '服务器崩了', desc: '凌晨两点，手机疯狂震动——服务器宕机了。用户投诉涌入，你不得不连夜修复。', effects: { health: -8, reputation: -3 } },
+      { cond: s.money > 10, icon: '🏠', title: '房租暴涨', desc: '房东通知你办公室租金下个月上涨40%。你要么接受，要么搬家——但搬家意味着一周无法办公。', effects: { money: -3 } },
+      { cond: s.network > 20, icon: '🤝', title: '意外合作', desc: '一家互补型公司主动找到你寻求合作。他们有用户，你有技术，天作之合。', effects: { network: 6, money: 5, reputation: 4 } },
+      { cond: true, icon: '🦠', title: '流感来袭', desc: '办公室里一半人都感冒了，包括你。项目进度被迫放缓一周。', effects: { health: -10 } },
+      { cond: s.money > 50, icon: '🎯', title: '竞争对手融资', desc: '你的主要竞争对手刚刚宣布完成了一轮大额融资，金额是你的十倍。市场压力骤增。', effects: { reputation: -5 } },
+    ];
+    const valid = events.filter(e => e.cond);
+    if (valid.length === 0) { callback(); return; }
+    const evt = valid[this.rand(0, valid.length - 1)];
+    this.showEvent(evt.icon, evt.title, evt.desc, evt.effects, callback);
+  },
+
+  checkGameOver() {
+    const s = this.state;
+    if (s.health <= 0) {
+      this.showEnding('🏥', '身体崩溃', '创业未半，身体先垮了', 
+        `你的健康在${s.age}岁彻底亮起了红灯。ICU里的日子让你开始反思：拼命是为了什么？出院后，你退出了创业一线，开始了漫长的康复之路。这不是结束，而是另一种开始。`);
+      return true;
+    }
+    if (s.money < -50) {
+      this.showEnding('💸', '资金链断裂', '负债累累，被迫清算',
+        `欠下的${Math.abs(Math.round(s.money))}万像一座大山压在你身上。债主的电话、合伙人的白眼、员工的失望……你在${s.age}岁经历了人生的至暗时刻。但你告诉自己：这些经验，是花钱买不到的。`);
+      return true;
+    }
+    return false;
+  },
+
+  // ========================== 剧情系统 ==========================
+
+  playScene(id) {
+    const scenes = this.scenes;
+    if (scenes[id]) scenes[id].call(this);
+  },
+
+  scenes: {
+    intro() {
+      const G = Game;
+      G.showNarrative('十月的某天 · 写字楼咖啡厅', 
+        `窗外是CBD的霓虹，手边是第三杯美式。<br><br>你盯着手机屏幕上的银行余额——<span class="highlight">3万块</span>，这是你工作两年攒下的全部积蓄。<br><br>上个月你刚从互联网大厂裸辞。朋友说你疯了，父母说你不懂事，前女友说"我就知道你靠不住"。<br><br>但你心里清楚，那个在你脑子里转了八百遍的想法，<span class="highlight">如果不现在去做，这辈子都不会有机会了</span>。<br><br>你深吸一口气，打开了笔记本电脑——`, 
+        () => {
+          G.state.chapter = 1;
+          G.showChoices([
+            { icon: '🛒', title: '做一个社区团购平台', desc: '你观察到小区里的大爷大妈每天都在微信群里拼单，这是个接地气的赛道', risk: '低',
+              action: () => { G.applyEffects({product:'社区团购平台'}); G.playScene('product_chosen'); }},
+            { icon: '🤖', title: '做一个AI效率工具', desc: '大模型技术爆发，你想做一个帮助职场人提效的AI助手', risk: '中',
+              action: () => { G.applyEffects({product:'AI效率工具'}); G.playScene('product_chosen'); }},
+            { icon: '🎮', title: '做一款独立游戏', desc: '你一直有个游戏梦，想做一款像《Undertale》那样以小博大的独立游戏', risk: '高',
+              action: () => { G.applyEffects({product:'独立游戏'}); G.playScene('product_chosen'); }},
+          ]);
+        });
+    },
+
+    product_chosen() {
+      const G = Game, s = G.state;
+      G.advanceTime(1);
+      G.showNarrative(`${s.age}岁 · ${s.month}月`, 
+        `方向定了——<span class="highlight">${s.product}</span>。<br><br>你在出租屋里画了一周的产品原型，用完了三支马克笔。看着白板上密密麻麻的流程图，你既兴奋又恐惧。<br><br>一个人干不了这事。你需要一个搭档——<span class="person">一个能把你脑子里的东西做出来的人</span>。<br><br>你翻遍了通讯录，发了三十多条消息。大部分人已读不回，有几个礼貌地拒绝了。<br><br>但有两个人回复了你——`,
+        () => {
+          G.showChoices([
+            { icon: '👨‍💻', title: '选老张——稳重的技术老兵', desc: '前同事，35岁，大厂8年经验。技术扎实但比较保守，有房贷压力，要求保底工资', risk: '低',
+              action: () => {
+                G.applyEffects({ skill: 10, money: -1, network: 5, hasPartner: true, partnerTrust: 70 });
+                G.state.flags.partner = 'zhang';
+                G.playScene('early_days');
+              }},
+            { icon: '👩‍💻', title: '选小林——激进的95后天才', desc: '网上认识的，24岁，GitHub上有几个爆火的开源项目。能力极强但不太靠谱，不要工资只要股份', risk: '高',
+              action: () => {
+                G.applyEffects({ skill: 15, network: 3, hasPartner: true, partnerTrust: 50 });
+                G.state.flags.partner = 'lin';
+                G.playScene('early_days');
+              }},
+            { icon: '🙅', title: '算了，自己干', desc: '谁都靠不住，所有的事情你自己来', risk: '中',
+              action: () => {
+                G.applyEffects({ skill: 5, health: -5 });
+                G.state.flags.partner = 'solo';
+                G.state.hasPartner = false;
+                G.playScene('early_days');
+              }},
+          ]);
+        });
+    },
+
+    early_days() {
+      const G = Game, s = G.state;
+      G.advanceTime(2);
+      const partnerText = s.flags.partner === 'zhang' 
+        ? '<span class="person">老张</span>把客厅的一半改成了工位，他老婆意见很大，但他说"再给我半年"。'
+        : s.flags.partner === 'lin'
+        ? '<span class="person">小林</span>经常凌晨两点还在写代码，但也经常下午才起床。你们因为技术架构吵了三次。'
+        : '一个人扛着所有的事，白天写代码，晚上做设计，你感觉自己快要分裂了。';
+      
+      G.showNarrative(`${s.age}岁 · ${s.month}月 · 出租屋`,
+        `产品开发的头两个月，是你人生中最充实也最痛苦的日子。<br><br>${partnerText}<br><br>你的银行余额在飞速下降。泡面成了主食，最奢侈的一餐是路边的黄焖鸡米饭。<br><br>终于，MVP（最小可用产品）做出来了。<span class="highlight">丑得要命，bug一堆，但它能跑。</span><br><br>下一步怎么办？`,
+        () => {
+          G.showChoices([
+            { icon: '📢', title: '先小范围内测', desc: '拉100个用户进群，让他们帮你找bug，收集反馈再迭代', risk: '低',
+              action: () => {
+                G.applyEffects({ skill: 5, network: 5, reputation: 2 });
+                G.state.flags.launch = 'beta';
+                G.advanceTime(1);
+                G.maybeRandomEvent(() => G.playScene('first_users'));
+              }},
+            { icon: '🚀', title: '直接上线推广', desc: '兵贵神速，竞争对手不会等你。先上线抢占市场再说', risk: '高',
+              action: () => {
+                if (G.chance(40)) {
+                  G.applyEffects({ reputation: 8, network: 10, money: 3 });
+                  G.state.flags.launch = 'fast_success';
+                } else {
+                  G.applyEffects({ reputation: -5, health: -5, money: -1 });
+                  G.state.flags.launch = 'fast_fail';
+                }
+                G.advanceTime(1);
+                G.maybeRandomEvent(() => G.playScene('first_users'));
+              }},
+            { icon: '🏢', title: '先去路演找融资', desc: '产品有雏形了，可以去找天使投资人了。有了钱才能放开手脚', risk: '中',
+              action: () => {
+                G.applyEffects({ network: 8, skill: 3 });
+                G.state.flags.launch = 'funding_first';
+                G.advanceTime(1);
+                G.maybeRandomEvent(() => G.playScene('pitch'));
+              }},
+          ]);
+        });
+    },
+
+    first_users() {
+      const G = Game, s = G.state;
+      G.advanceTime(2);
+      let text = '';
+      if (s.flags.launch === 'beta') {
+        text = `内测群里的100个用户，真正活跃的只有23个。但这23个人的反馈<span class="highlight">价值连城</span>。<br><br>一个叫"小王"的用户连发了十几条语音，把你的产品从头骂到尾——然后说"但我每天都在用"。<br><br>你根据反馈做了两轮迭代。产品渐渐有了样子。`;
+      } else if (s.flags.launch === 'fast_success') {
+        text = `上线第一天，你守在电脑前刷新后台数据——<span class="success">注册用户破了500</span>。<br><br>一条朋友圈转发带来了裂变效应。你和${s.flags.partner === 'solo' ? '自己' : '搭档'}击了个掌，这是真实的市场验证。<br><br>但服务器差点被挤爆了，你通宵修了三次bug。`;
+      } else {
+        text = `上线后一片沉默。<span class="danger">第一天只有7个注册，其中3个是你自己的测试账号。</span><br><br>你把链接发到朋友圈，换来几个点赞和零条评论。你开始怀疑自己——这个方向真的对吗？<br><br>但你咬了咬牙，开始一个一个地拉用户，在论坛发帖，在微信群里和人聊天。慢慢地，用户从7个变成了70个。`;
+      }
+      text += `<br><br>你的银行余额只剩<span class="danger">${Math.max(0,Math.round(s.money))}万</span>了。钱，是你现在最大的问题。`;
+      
+      G.showNarrative(`${s.age}岁 · ${s.month}月`, text, () => {
+        G.showChoices([
+          { icon: '💰', title: '去找投资人', desc: '是时候融资了。你整理了BP，开始疯狂投递邮件', risk: '中',
+            action: () => { G.advanceTime(1); G.playScene('pitch'); }},
+          { icon: '💼', title: '先接外包赚点钱', desc: '活下去比什么都重要。你决定白天做外包，晚上做产品', risk: '低',
+            action: () => {
+              G.applyEffects({ money: 8, health: -10, skill: 3 });
+              G.advanceTime(2);
+              G.maybeRandomEvent(() => G.playScene('survival'));
+            }},
+          { icon: '💳', title: '刷信用卡继续烧', desc: '你有3张信用卡，能套出来十几万。赌一把', risk: '高',
+            action: () => {
+              G.applyEffects({ money: 15, debt: 15, health: -5 });
+              G.state.flags.credit_card = true;
+              G.advanceTime(1);
+              G.maybeRandomEvent(() => G.playScene('survival'));
+            }},
+        ]);
+      });
+    },
+
+    pitch() {
+      const G = Game, s = G.state;
+      G.advanceTime(1);
+      const networkBonus = s.network > 40 ? 25 : s.network > 25 ? 15 : 0;
+      const skillBonus = s.skill > 40 ? 20 : s.skill > 25 ? 10 : 0;
+      const repBonus = s.reputation > 20 ? 15 : 0;
+      const successRate = 20 + networkBonus + skillBonus + repBonus;
+
+      G.showNarrative(`${s.age}岁 · ${s.month}月 · 某咖啡厅`,
+        `你穿上了唯一一件没有褶皱的衬衫，提前一小时到了约定的咖啡厅。<br><br>对面坐着的是一位看起来四十出头的投资人——<span class="person">徐总</span>。他面无表情地听完了你十五分钟的pitch，然后开口了：<br><br>"你的数据呢？DAU多少？留存多少？变现模型是什么？"<br><br>每一个问题都像子弹一样打在你脸上。你努力保持镇定，回答了一些，也坦诚了一些数据还没跑出来。<br><br>徐总沉默了几秒，说了一句让你心跳加速的话：<br><br><span class="highlight">"东西有点意思，但现在太早了。你有什么能说服我的？"</span>`,
+        () => {
+          G.showChoices([
+            { icon: '📊', title: '用数据和逻辑说服', desc: '拿出你精心准备的市场分析和增长预测，用理性打动他', risk: '中',
+              action: () => {
+                if (G.chance(successRate + 10)) {
+                  G.playScene('pitch_success');
+                } else {
+                  G.playScene('pitch_fail');
+                }
+              }},
+            { icon: '🔥', title: '用热情和愿景感染', desc: '讲你为什么要做这件事，讲你看到的未来，让他相信你这个人', risk: '中',
+              action: () => {
+                if (G.chance(successRate)) {
+                  G.playScene('pitch_success');
+                } else {
+                  G.playScene('pitch_fail');
+                }
+              }},
+            { icon: '🃏', title: '亮出底牌', desc: '"如果您不投，我听说XX资本也在看……" 用竞争压力逼他做决定', risk: '高',
+              action: () => {
+                if (G.chance(successRate - 10)) {
+                  G.showEvent('🎉', '大额投资！', '徐总果然怕错过。第二天他就发来了TS（投资意向书），200万天使轮！', 
+                    { money: 200, reputation: 15, network: 10 }, () => {
+                      s.funding = 200; s.fundingRound = '天使轮';
+                      G.playScene('post_funding');
+                    });
+                } else {
+                  G.showEvent('😤', '弄巧成拙', '徐总脸色一变："年轻人，圈子很小的。" 他直接起身走了。你不仅没融到钱，还在投资圈留下了不好的印象。', 
+                    { reputation: -10, network: -5 }, () => G.playScene('survival'));
+                }
+              }},
+          ]);
+        });
+    },
+
+    pitch_success() {
+      const G = Game, s = G.state;
+      G.showEvent('🎊', '拿到天使投资！', `徐总最终被你打动了。100万天使投资，出让15%股份。他说："我投的是你这个人。"`, 
+        { money: 100, reputation: 10, network: 8 }, () => {
+          s.funding = 100; s.fundingRound = '天使轮';
+          G.playScene('post_funding');
+        });
+    },
+
+    pitch_fail() {
+      const G = Game, s = G.state;
+      G.showNarrative(`${s.age}岁 · ${s.month}月`, 
+        `徐总最后说了句"再看看"，然后就没有然后了。<br><br>你又见了六个投资人，全部石沉大海。<span class="danger">融资这条路暂时走不通了。</span><br><br>你坐在出租屋的地上，盯着天花板发了两个小时的呆。然后，你站起来，打开电脑——<br><br><span class="highlight">没有退路，那就自己杀出一条路。</span>`,
+        () => {
+          G.applyEffects({ health: -5, skill: 5 });
+          G.playScene('survival');
+        });
+    },
+
+    post_funding() {
+      const G = Game, s = G.state;
+      G.state.chapter = 2;
+      G.advanceTime(2);
+      G.showNarrative(`${s.age}岁 · ${s.month}月 · 新办公室`,
+        `钱到账的那天，你在银行APP上看了十遍余额。<br><br>你做了几个决定：租了一个50平的小办公室（月租8000），招了${s.flags.partner === 'solo' ? '3' : '2'}个人，买了几台新电脑。<br><br><span class="highlight">你终于有了一家像样的公司。</span><br><br>但花钱的速度比你想象的快得多。每个月光固定开支就要<span class="danger">5万</span>。按照现在的烧钱速度，你的钱只够撑${Math.round(s.money/5)}个月。<br><br>你给公司取了个名字，注册了营业执照。站在办公室门口看着崭新的logo，你笑了——然后低头开始算账。`,
+        () => {
+          s.employees = s.flags.partner === 'solo' ? 3 : 4;
+          s.burnRate = 5;
+          s.company = true;
+          G.showChoices([
+            { icon: '🎯', title: '全力打磨产品', desc: '产品是一切的基础。接下来三个月，all in产品迭代', risk: '低',
+              action: () => {
+                G.applyEffects({ skill: 12, health: -8, reputation: 5 });
+                G.advanceTime(3);
+                G.maybeRandomEvent(() => G.playScene('growth_challenge'));
+              }},
+            { icon: '📈', title: '快速获客增长', desc: '先把用户数据跑起来，有了数据才能融下一轮', risk: '中',
+              action: () => {
+                G.applyEffects({ reputation: 8, network: 5, money: -10, skill: 5 });
+                G.advanceTime(3);
+                G.maybeRandomEvent(() => G.playScene('growth_challenge'));
+              }},
+            { icon: '💵', title: '探索变现路径', desc: '不能一直烧钱。尝试找到可以赚钱的商业模式', risk: '中',
+              action: () => {
+                G.applyEffects({ money: 15, skill: 8, reputation: 3 });
+                G.advanceTime(3);
+                G.maybeRandomEvent(() => G.playScene('growth_challenge'));
+              }},
+          ]);
+        });
+    },
+
+    survival() {
+      const G = Game, s = G.state;
+      G.state.chapter = 2;
+      G.advanceTime(2);
+      if (G.checkGameOver()) return;
+
+      G.showNarrative(`${s.age}岁 · ${s.month}月`,
+        `没有投资人的日子，每一天都是生存考验。<br><br>你学会了一件事——<span class="highlight">活下来比什么都重要</span>。<br><br>你开始用最小的成本运营：自己当客服、自己写文案、自己修bug。${s.flags.partner !== 'solo' ? '搭档也开始动摇了，你们之间的对话越来越少。' : ''}<br><br>但产品在慢慢变好。用户数从几十涨到了几百，虽然很慢，但每天都在涨。有个用户给你发了一条消息：<span class="success">"你们的产品帮了我大忙，加油！"</span><br><br>你把这条消息截图，设成了手机壁纸。`,
+        () => {
+          G.showChoices([
+            { icon: '🔄', title: '调整方向，小步快跑', desc: '根据用户反馈，快速调整产品方向，找到真正的PMF', risk: '低',
+              action: () => {
+                G.applyEffects({ skill: 10, reputation: 5 });
+                G.advanceTime(3);
+                G.maybeRandomEvent(() => G.playScene('growth_challenge'));
+              }},
+            { icon: '💰', title: '再试一次融资', desc: '产品有进展了，数据也好看了一些，再去见见投资人', risk: '中',
+              action: () => {
+                G.advanceTime(1);
+                G.playScene('pitch_round2');
+              }},
+            { icon: '🤝', title: '找一个大客户', desc: '与其做C端慢慢熬，不如转型做B端，找一个大客户签合同', risk: '中',
+              action: () => {
+                if (G.chance(40 + s.network)) {
+                  G.showEvent('📝', '签下第一个大客户！', '经过两个月的跟进，一家中型企业签了年度合同。虽然金额不大，但这是正儿八经的收入！', 
+                    { money: 30, reputation: 8, network: 5, skill: 5 }, () => {
+                      s.company = true; s.employees = 3; s.burnRate = 3;
+                      G.advanceTime(3);
+                      G.playScene('growth_challenge');
+                    });
+                } else {
+                  G.applyEffects({ health: -5, skill: 3, network: 3 });
+                  G.advanceTime(2);
+                  G.showNarrative(`${s.age}岁 · ${s.month}月`, 
+                    `跑了十几家公司，全部碰壁。<br><br>"我们内部再评估一下""等下个季度预算""你们公司太小了"——每一句都是温柔的拒绝。<br><br>但你在这个过程中学到了很多。你开始真正理解客户要什么。`,
+                    () => G.playScene('growth_challenge'));
+                }
+              }},
+          ]);
+        });
+    },
+
+    pitch_round2() {
+      const G = Game, s = G.state;
+      const rate = 30 + (s.reputation / 2) + (s.network / 3) + (s.skill / 4);
+      if (G.chance(rate)) {
+        G.showEvent('🎉', '融资成功！', `这次你准备充分多了。一位女性投资人对你的韧性印象深刻，领投了200万Pre-A轮。`, 
+          { money: 200, reputation: 12, network: 10 }, () => {
+            s.funding += 200; s.fundingRound = 'Pre-A';
+            s.company = true; s.employees = 5; s.burnRate = 8;
+            G.playScene('growth_challenge');
+          });
+      } else {
+        G.applyEffects({ health: -5 });
+        G.showNarrative(`${s.age}岁 · ${s.month}月`, 
+          `又一轮融资失败。你开始认真思考：<span class="danger">也许不是投资人的问题，是你自己的问题</span>。<br><br>你需要做出改变。`,
+          () => {
+            G.advanceTime(2);
+            G.playScene('growth_challenge');
+          });
+      }
+    },
+
+    growth_challenge() {
+      const G = Game, s = G.state;
+      G.state.chapter = 3;
+      if (G.checkGameOver()) return;
+      G.advanceTime(2);
+
+      G.showNarrative(`${s.age}岁 · ${s.month}月`,
+        `公司走过了最难的阶段，但挑战远没有结束。<br><br>${s.employees > 3 ? '团队扩大到了'+s.employees+'个人，管理问题开始浮现。有人迟到，有人摸鱼，有两个人起了冲突差点动手。你发现<span class="highlight">管人比做产品难一百倍</span>。' : '你还是那个小团队，但产品已经跑起来了。'}<br><br>更大的问题是：<span class="danger">你的产品增长遇到了瓶颈</span>。早期的自然增长红利吃完了，获客成本越来越高。<br><br>同一个赛道上，竞争对手也多了起来。有一家背靠大厂资源的公司，做了一个几乎一模一样的产品——<span class="danger">还免费</span>。`,
+        () => {
+          G.showChoices([
+            { icon: '⚔️', title: '正面硬刚', desc: '加大投入，用更好的产品体验和服务来竞争。让用户用脚投票', risk: '高',
+              action: () => {
+                if (G.chance(35 + s.skill/2)) {
+                  G.applyEffects({ reputation: 15, skill: 10, money: -15, health: -10 });
+                  G.state.flags.competition = 'win';
+                } else {
+                  G.applyEffects({ money: -20, health: -10, reputation: -5 });
+                  G.state.flags.competition = 'lose';
+                }
+                G.advanceTime(3);
+                G.maybeRandomEvent(() => G.playScene('turning_point'));
+              }},
+            { icon: '🔄', title: '差异化竞争', desc: '避开正面战场，找到一个他们不愿意做的细分领域深耕', risk: '中',
+              action: () => {
+                G.applyEffects({ skill: 12, reputation: 5, network: 5 });
+                G.state.flags.competition = 'pivot';
+                G.advanceTime(3);
+                G.maybeRandomEvent(() => G.playScene('turning_point'));
+              }},
+            { icon: '🤝', title: '寻求被收购或合并', desc: '打不过就加入。也许和更大的玩家合作才是出路', risk: '中',
+              action: () => {
+                G.applyEffects({ network: 10, reputation: 3 });
+                G.state.flags.competition = 'merge';
+                G.advanceTime(2);
+                G.playScene('merge_negotiate');
+              }},
+            { icon: '🌊', title: '出海做国际市场', desc: '国内卷不动了，去海外试试。东南亚市场还有机会', risk: '高',
+              action: () => {
+                if (G.chance(30 + s.skill/3 + s.network/4)) {
+                  G.applyEffects({ money: 20, reputation: 12, skill: 10, network: 8 });
+                  G.state.flags.competition = 'overseas_win';
+                } else {
+                  G.applyEffects({ money: -15, health: -5, skill: 8 });
+                  G.state.flags.competition = 'overseas_fail';
+                }
+                G.advanceTime(4);
+                G.maybeRandomEvent(() => G.playScene('turning_point'));
+              }},
+          ]);
+        });
+    },
+
+    merge_negotiate() {
+      const G = Game, s = G.state;
+      G.showNarrative(`${s.age}岁 · ${s.month}月 · 对方公司会议室`,
+        `你和竞争对手的CEO坐在了谈判桌两端。<br><br>他比你大十岁，西装革履，背后是一整面荣誉墙。你穿着卫衣，手里捏着一份打印的方案。<br><br>他开出了条件：<span class="highlight">收购你的公司，2000万估值，你留任CTO。</span><br><br>2000万。三年前你连3万都觉得多。但你知道，你的公司远不止这个价——或者说，你想让它不止这个价。`,
+        () => {
+          G.showChoices([
+            { icon: '✅', title: '接受收购', desc: '拿到钱，加入大团队，用更多资源实现你的想法', risk: '低',
+              action: () => {
+                G.applyEffects({ money: 500, reputation: 10, network: 15 });
+                G.state.flags.merged = true;
+                G.advanceTime(3);
+                G.playScene('post_merge');
+              }},
+            { icon: '❌', title: '拒绝，继续独立', desc: '"我的公司不卖。" 你选择了更艰难的路', risk: '高',
+              action: () => {
+                G.applyEffects({ reputation: 8, skill: 5 });
+                G.state.flags.competition = 'independent';
+                G.advanceTime(2);
+                G.maybeRandomEvent(() => G.playScene('turning_point'));
+              }},
+            { icon: '💰', title: '讨价还价', desc: '"5000万，而且我要当CEO。" 你开出了自己的条件', risk: '高',
+              action: () => {
+                if (G.chance(25 + s.reputation/2 + s.network/3)) {
+                  G.showEvent('🤝', '谈判成功！', '经过三轮拉锯，对方接受了你的条件。5000万收购，你担任新公司CEO。', 
+                    { money: 1200, reputation: 20, network: 15 }, () => {
+                      s.employees = 30; s.flags.merged = true; s.flags.isCEO = true;
+                      G.advanceTime(3);
+                      G.playScene('post_merge');
+                    });
+                } else {
+                  G.showEvent('🚪', '谈崩了', '对方CEO冷笑着起身："你太贪心了。这个市场很快就没有你的位置了。"', 
+                    { reputation: -5 }, () => {
+                      G.advanceTime(1);
+                      G.playScene('turning_point');
+                    });
+                }
+              }},
+          ]);
+        });
+    },
+
+    post_merge() {
+      const G = Game, s = G.state;
+      G.advanceTime(3);
+      G.showNarrative(`${s.age}岁 · ${s.month}月 · 新公司`,
+        `${s.flags.isCEO ? '合并后的公司在你的带领下开始了新的征程。' : '成为大公司的一员，感觉像是回到了打工的日子——但资源和格局完全不一样了。'}<br><br>你有了更大的舞台，更多的资源，但也有了更多的政治、更多的会议、更多的妥协。<br><br>半年后，你站在年会的舞台上，看着台下几百号人，突然意识到——<span class="highlight">你再也不是当初那个在出租屋里写代码的年轻人了</span>。`,
+        () => {
+          G.state.chapter = 4;
+          G.playScene('late_game');
+        });
+    },
+
+    turning_point() {
+      const G = Game, s = G.state;
+      G.state.chapter = 4;
+      if (G.checkGameOver()) return;
+      G.advanceTime(2);
+
+      let situationText = '';
+      if (s.flags.competition === 'win') {
+        situationText = '你赢了正面战争。竞争对手的用户大量涌向了你的平台。<span class="success">你证明了自己</span>。';
+      } else if (s.flags.competition === 'lose') {
+        situationText = '正面竞争的代价比预想的大。<span class="danger">你失去了一部分市场份额</span>，但你的核心用户依然忠诚。';
+      } else if (s.flags.competition === 'pivot') {
+        situationText = '差异化策略奏效了。你在细分领域站稳了脚跟，<span class="success">找到了属于自己的护城河</span>。';
+      } else if (s.flags.competition === 'overseas_win') {
+        situationText = '东南亚市场超出预期！你的产品在越南和泰国增长飞快，<span class="success">海外收入已经超过了国内</span>。';
+      } else if (s.flags.competition === 'overseas_fail') {
+        situationText = '出海的学费交了不少。文化差异、本地化、支付渠道……每一个坑你都踩了一遍。<span class="danger">但也积累了宝贵的经验。</span>';
+      } else {
+        situationText = '你用自己的方式活了下来。虽然不是最风光的，但你还在牌桌上。';
+      }
+
+      G.showNarrative(`${s.age}岁 · ${s.month}月`,
+        `${situationText}<br><br>创业第${s.age - 25 + 1}年，你终于走到了一个转折点。<br><br>公司月收入稳定在了${s.money > 50 ? '几十万' : '十几万'}，团队有${s.employees || 5}个人，在行业里也有了一点名气。<br><br>但你知道，<span class="highlight">这才是真正的开始</span>。继续做一家小而美的公司，还是赌一把大的？`,
+        () => {
+          G.showChoices([
+            { icon: '🏔️', title: '冲击A轮融资', desc: '用过去的成绩去敲VC的门。这次你有数据、有故事、有壁垒', risk: '中',
+              action: () => {
+                const rate = 25 + s.reputation/2 + s.network/3 + s.skill/4;
+                if (G.chance(rate)) {
+                  G.showEvent('🎆', 'A轮融资成功！', `${G.rand(1,3)}家知名VC联合领投，你拿到了${G.rand(8,20)}00万的A轮融资！估值过亿！`, 
+                    { money: 1500, reputation: 20, network: 15 }, () => {
+                      s.fundingRound = 'A轮'; s.employees = 25; s.burnRate = 30;
+                      G.advanceTime(3);
+                      G.playScene('late_game');
+                    });
+                } else {
+                  G.applyEffects({ health: -5 });
+                  G.showNarrative(`${s.age}岁 · ${s.month}月`, 
+                    `跑了二十几家VC，拿到了两个offer，但条件都很苛刻。<br><br>最终你接受了一家小基金的500万投资。<span class="highlight">不完美，但够用了</span>。`,
+                    () => {
+                      G.applyEffects({ money: 500, network: 5, reputation: 5 });
+                      s.employees = 12; s.burnRate = 15;
+                      G.advanceTime(3);
+                      G.playScene('late_game');
+                    });
+                }
+              }},
+            { icon: '🌿', title: '小而美地做下去', desc: '不融资，靠自有收入滚动发展。做一家赚钱的小公司', risk: '低',
+              action: () => {
+                G.applyEffects({ money: 30, health: 5, skill: 8, reputation: 5 });
+                s.flags.smallBiz = true;
+                G.advanceTime(6);
+                G.playScene('late_game');
+              }},
+            { icon: '🔥', title: '押注新赛道', desc: '你看到了一个更大的机会。砍掉现有业务，全力转型', risk: '高',
+              action: () => {
+                if (G.chance(30 + s.skill/3)) {
+                  G.showEvent('🌟', '转型大成功！', '新方向踩中了大趋势！用户增长呈指数级别，多家投资人主动找上门。', 
+                    { money: 500, reputation: 25, skill: 15, network: 10 }, () => {
+                      s.employees = 20; s.burnRate = 20;
+                      G.advanceTime(4);
+                      G.playScene('late_game');
+                    });
+                } else {
+                  G.showEvent('💥', '转型阵痛', '新方向水土不服，老用户流失，新用户没来。你经历了公司最黑暗的三个月。', 
+                    { money: -30, health: -15, reputation: -10 }, () => {
+                      G.advanceTime(4);
+                      if (G.checkGameOver()) return;
+                      G.playScene('late_game');
+                    });
+                }
+              }},
+          ]);
+        });
+    },
+
+    late_game() {
+      const G = Game, s = G.state;
+      G.state.chapter = 5;
+      if (G.checkGameOver()) return;
+      G.advanceTime(3);
+
+      const years = s.age - 25;
+      G.showNarrative(`${s.age}岁 · ${s.month}月`,
+        `创业第${years}年。<br><br>你已经不是当初那个在咖啡厅里犹豫要不要辞职的年轻人了。${years > 5 ? '鬓角有了白发，' : ''}眼底有了黑眼圈，但眼神里的光还在。<br><br>${s.money > 500 ? '公司已经是行业里有分量的玩家了。' : s.money > 100 ? '公司不大，但活得不错。' : '公司还在苦苦支撑，但你从没想过放弃。'}<br><br>今天，你面前摆着一个重大的决定——<span class="highlight">这可能是决定你创业终局的一步</span>。`,
+        () => {
+          G.showChoices([
+            { icon: '🏢', title: '冲击IPO', desc: '准备上市。如果成功，你将成为真正的企业家', risk: '高',
+              action: () => {
+                const rate = 15 + s.money/100 + s.reputation/2 + s.network/3;
+                if (G.chance(Math.min(rate, 70))) {
+                  s.money = s.money * 10;
+                  G.advanceTime(6);
+                  G.playScene('ending_ipo');
+                } else {
+                  G.applyEffects({ money: -50, health: -15, reputation: -10 });
+                  G.advanceTime(6);
+                  G.playScene('ending_failed_ipo');
+                }
+              }},
+            { icon: '💰', title: '被巨头收购', desc: '一家互联网巨头对你的公司感兴趣，开价很高', risk: '低',
+              action: () => {
+                s.money = Math.max(s.money * 3, 3000);
+                G.advanceTime(3);
+                G.playScene('ending_acquired');
+              }},
+            { icon: '🌿', title: '守住这份事业', desc: '不追求上市也不卖公司，做一个可持续的企业', risk: '低',
+              action: () => {
+                G.applyEffects({ health: 10, reputation: 5 });
+                G.advanceTime(6);
+                G.playScene('ending_steady');
+              }},
+            { icon: '🚪', title: '功成身退', desc: '把公司交给职业经理人，你要去过另一种人生', risk: '低',
+              action: () => {
+                G.advanceTime(3);
+                G.playScene('ending_retire');
+              }},
+          ]);
+        });
+    },
+
+    ending_ipo() {
+      const G = Game, s = G.state;
+      G.showEnding('🔔', '敲钟时刻', `${s.age}岁，你站在了交易所的舞台上`,
+        `那一锤敲下去的时候，你的眼眶湿了。大屏幕上跳动的数字，每一个零的背后都是无数个不眠之夜。你想起了出租屋里的泡面，想起了被投资人拒绝的下午，想起了差点放弃的那个深夜。身价${(s.money/10000).toFixed(1)}亿——但你知道，最珍贵的不是这个数字，而是这一路的经历。创业改变了你，而你，改变了一些人的生活。`);
+    },
+
+    ending_failed_ipo() {
+      const G = Game, s = G.state;
+      if (G.checkGameOver()) return;
+      G.showEnding('🌅', '跌倒再站起来', `IPO失败，但故事还没结束`,
+        `上市的梦碎了。监管审核没通过，市场窗口关闭了。你一个人坐在办公室里坐到了天亮。但第二天早上，你看着阳光洒进来，突然笑了。你的公司还在，你的团队还在，你的用户还在。"IPO只是手段，不是目的。"你在朋友圈写下这句话，然后关掉手机，走进了会议室。故事还在继续。`);
+    },
+
+    ending_acquired() {
+      const G = Game, s = G.state;
+      G.showEnding('🎯', '功成名就', `你以${(s.money/10000).toFixed(1)}亿的价格卖掉了公司`,
+        `签字的那一刻，你没有想象中那么开心。这家公司是你一手带大的"孩子"，现在它要姓别人的姓了。交接的最后一天，你一个人在空荡荡的办公室里坐了很久。清理工位的时候，你在抽屉里发现了当年画的第一版产品原型图——那张皱巴巴的A4纸，你决定带走。新的人生，从这里开始。`);
+    },
+
+    ending_steady() {
+      const G = Game, s = G.state;
+      G.showEnding('🏡', '细水长流', `你建立了一家可持续发展的好公司`,
+        `你没有成为首富，也没有敲钟上市。但你建立了一家真正赚钱的公司，养活了${s.employees || 10}个家庭，为用户创造了真实的价值。每天下午六点，你会准时离开办公室去接孩子。周末和家人一起爬山，手机调成静音。你的朋友说你是他们认识的最幸福的创业者。也许这就是最好的结局——不是最富有的，但可能是最圆满的。`);
+    },
+
+    ending_retire() {
+      const G = Game, s = G.state;
+      G.showEnding('✈️', '另一种人生', `${s.age}岁，你选择了退出`,
+        `你把公司交给了你最信任的人，然后买了一张单程机票。在清迈的一家咖啡馆里，你打开笔记本，开始写你的创业回忆录。${s.money > 500 ? '账户里的数字足够你这辈子不用工作了。' : '积蓄不算多，但足够过简单的生活。'}有人问你后不后悔，你说："我用${s.age - 25}年做了一场最精彩的实验。它改变了我看世界的方式。"写完最后一行，你合上电脑，点了一杯当地的冰咖啡，看着窗外的热带阳光，笑了。`);
+    },
+  },
+};
+</script>
+</body>
+</html>
